@@ -1097,67 +1097,33 @@
         .replace(/'/g, '&#39;');
     }
 
-    // 구글 드라이브 공유 링크를 직접 표시 가능한 이미지 URL로 자동 변환
-    function normalizeImageUrl(url) {
+    // 구글 드라이브 파일 ID 추출 및 안정적인 이미지 URL 변환
+    function extractDriveId(url) {
       if (!url) return '';
       const trimmed = url.trim();
-      const driveMatch = trimmed.match(/drive\.google\.com\/file\/d\/([^/]+)/);
-      if (driveMatch && driveMatch[1]) {
-        return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
-      }
-      const openMatch = trimmed.match(/drive\.google\.com\/open\?id=([^&]+)/);
-      if (openMatch && openMatch[1]) {
-        return `https://lh3.googleusercontent.com/d/${openMatch[1]}`;
-      }
-      return trimmed;
+      const m1 = trimmed.match(/drive\.google\.com\/file\/d\/([^/?]+)/);
+      if (m1 && m1[1]) return m1[1];
+      const m2 = trimmed.match(/[?&]id=([^&]+)/);
+      if (m2 && m2[1]) return m2[1];
+      return '';
     }
 
-    function getBasePrice(grade) {
-      return grade === '스페셜'
-        ? PRICING.BASIC_BASE + PRICING.SPECIAL_EXTRA
-        : PRICING.BASIC_BASE;
+    function normalizeImageUrl(url) {
+      if (!url) return '';
+      const id = extractDriveId(url);
+      if (id) return `https://drive.google.com/thumbnail?id=${id}&sz=w800`;
+      return url.trim();
     }
 
-    function calculateCart() {
-      const items = [];
-      let totalQty = 0;
-
-      for (const item of menuData) {
-        const qty = cart[item.id] || 0;
-        if (qty > 0) {
-          totalQty += qty;
-          items.push({ ...item, qty });
-        }
+    window.handleImgError = function (img) {
+      const fallback = img.dataset.fallback;
+      if (fallback && img.src !== fallback) {
+        img.dataset.fallback = '';
+        img.src = fallback;
+        return;
       }
-
-      const isDiscounted = totalQty >= PRICING.BULK_THRESHOLD;
-      const discountPerUnit = isDiscounted ? PRICING.BULK_DISCOUNT : 0;
-
-      let originTotal = 0;
-      let finalTotal = 0;
-
-      const detailedItems = items.map((item) => {
-        const basePrice = getBasePrice(item.grade);
-        const appliedUnitPrice = basePrice - discountPerUnit;
-        originTotal += basePrice * item.qty;
-        finalTotal += appliedUnitPrice * item.qty;
-        return {
-          ...item,
-          basePrice,
-          appliedUnitPrice,
-          subtotal: appliedUnitPrice * item.qty
-        };
-      });
-
-      return {
-        items: detailedItems,
-        totalQty,
-        isDiscounted,
-        totalDiscount: originTotal - finalTotal,
-        originTotal,
-        finalTotal
-      };
-    }
+      img.parentElement.innerHTML = PLACEHOLDER_HTML;
+    };
 
     // 메뉴 불러오기
     async function loadMenu() {
@@ -1280,9 +1246,11 @@
           <div class="pose-grid">
             ${gradeItems.map((item) => {
               const qty = cart[item.id] || 0;
+              const driveId = extractDriveId(item.imageUrl);
               const imgUrl = normalizeImageUrl(item.imageUrl);
+              const fallbackUrl = driveId ? `https://lh3.googleusercontent.com/d/${driveId}=w800` : '';
               const thumbContent = imgUrl
-                ? `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(item.pose)}" loading="lazy" onerror="this.parentElement.innerHTML = \`${PLACEHOLDER_HTML.replace(/`/g, '')}\`" />`
+                ? `<img src="${escapeHtml(imgUrl)}" data-fallback="${escapeHtml(fallbackUrl)}" alt="${escapeHtml(item.pose)}" loading="lazy" referrerpolicy="no-referrer" onerror="handleImgError(this)" />`
                 : PLACEHOLDER_HTML;
 
               return `
