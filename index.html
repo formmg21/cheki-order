@@ -81,7 +81,7 @@
     .demo-banner.show { display: block; }
 
     header {
-      padding: 20px 18px 16px;
+      padding: 20px 18px 18px;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
     }
@@ -135,6 +135,24 @@
       flex-shrink: 0;
     }
 
+    /* 최근 영수증 다시 보기 바 */
+    .recent-receipt-btn {
+      display: none;
+      width: 100%;
+      margin-bottom: 12px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--success);
+      background: var(--success-soft);
+      color: var(--success);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .recent-receipt-btn.show { display: flex; }
+
     .price-banner {
       background: var(--surface-elevated);
       border: 1px solid var(--border);
@@ -144,7 +162,7 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .price-row {
@@ -162,39 +180,101 @@
       margin-top: 2px;
     }
 
-    .input-group label {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: var(--text);
+    /* 주문자 정보 3종 영역 */
+    .customer-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
     }
 
-    .input-group label span {
+    .form-section-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .form-section-title span {
+      font-size: 11.5px;
+      font-weight: 600;
       color: var(--accent);
     }
 
-    .nickname-input {
+    .input-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text-muted);
+    }
+
+    .input-group label em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .text-input {
       width: 100%;
-      padding: 13px 14px;
-      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      border-radius: 10px;
       border: 1.5px solid var(--border);
-      background: var(--bg);
+      background: var(--surface);
       color: var(--text);
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 600;
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    .nickname-input:focus {
+    .text-input:focus {
       border-color: var(--accent);
       box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
-    .nickname-input.shake {
-      border-color: #ef4444;
+    /* 참가권 종류 토글 */
+    .ticket-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      border-radius: 10px;
+    }
+
+    .ticket-btn {
+      padding: 12px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .ticket-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--text);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .shake {
+      border-color: #ef4444 !important;
       animation: shake 0.35s ease;
+    }
+
+    .ticket-grid.shake .ticket-btn {
+      border-color: #ef4444;
     }
 
     @keyframes shake {
@@ -327,13 +407,8 @@
       transition: border-color 0.2s, transform 0.15s;
     }
 
-    .pose-card.in-cart {
-      border-color: var(--accent);
-    }
-
-    .pose-card.sold-out {
-      opacity: 0.55;
-    }
+    .pose-card.in-cart { border-color: var(--accent); }
+    .pose-card.sold-out { opacity: 0.55; }
 
     .pose-thumb {
       position: relative;
@@ -364,17 +439,8 @@
       text-align: center;
     }
 
-    .placeholder-box svg {
-      width: 30px;
-      height: 30px;
-      opacity: 0.55;
-    }
-
-    .placeholder-box span {
-      font-size: 11px;
-      font-weight: 600;
-      opacity: 0.75;
-    }
+    .placeholder-box svg { width: 30px; height: 30px; opacity: 0.55; }
+    .placeholder-box span { font-size: 11px; font-weight: 600; opacity: 0.75; }
 
     .sold-out-overlay {
       position: absolute;
@@ -411,21 +477,9 @@
       margin-top: 3px;
     }
 
-    .price-current {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .price-current.discounted {
-      color: var(--accent);
-    }
-
-    .price-origin {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      text-decoration: line-through;
-    }
+    .price-current { font-size: 14px; font-weight: 800; color: var(--text); }
+    .price-current.discounted { color: var(--accent); }
+    .price-origin { font-size: 11.5px; color: var(--text-muted); text-decoration: line-through; }
 
     .add-btn {
       width: 100%;
@@ -437,7 +491,6 @@
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.15s;
     }
 
     .add-btn:active { transform: scale(0.97); }
@@ -464,16 +517,9 @@
       cursor: pointer;
     }
 
-    .stepper span {
-      font-size: 14px;
-      font-weight: 800;
-    }
+    .stepper span { font-size: 14px; font-weight: 800; }
 
-    .state-box {
-      text-align: center;
-      padding: 60px 20px;
-      color: var(--text-muted);
-    }
+    .state-box { text-align: center; padding: 60px 20px; color: var(--text-muted); }
 
     .spinner {
       width: 36px;
@@ -484,7 +530,6 @@
       margin: 0 auto 14px;
       animation: spin 0.8s linear infinite;
     }
-
     @keyframes spin { to { transform: rotate(360deg); } }
 
     .cart-bar-wrap {
@@ -531,16 +576,8 @@
       gap: 12px;
     }
 
-    .cart-summary-info {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .cart-qty-label {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
+    .cart-summary-info { display: flex; flex-direction: column; }
+    .cart-qty-label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
 
     .cart-total-price {
       font-size: 20px;
@@ -569,7 +606,6 @@
       font-size: 15px;
       font-weight: 800;
       cursor: pointer;
-      transition: background 0.2s, opacity 0.2s;
     }
 
     .checkout-btn:hover { background: var(--accent-hover); }
@@ -650,21 +686,9 @@
     }
 
     .cart-item-info { flex: 1; }
-    .cart-item-model {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--accent);
-    }
-    .cart-item-pose {
-      font-size: 14.5px;
-      font-weight: 800;
-      margin-top: 2px;
-    }
-    .cart-item-sub {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
+    .cart-item-model { font-size: 11.5px; font-weight: 700; color: var(--accent); }
+    .cart-item-pose { font-size: 14.5px; font-weight: 800; margin-top: 2px; }
+    .cart-item-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
 
     .mini-stepper {
       display: flex;
@@ -687,12 +711,7 @@
       cursor: pointer;
     }
 
-    .mini-stepper span {
-      min-width: 18px;
-      text-align: center;
-      font-weight: 800;
-      font-size: 14px;
-    }
+    .mini-stepper span { min-width: 18px; text-align: center; font-weight: 800; font-size: 14px; }
 
     .modal-summary {
       border-top: 1px solid var(--border);
@@ -700,16 +719,17 @@
       margin-top: 6px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
     .summary-line {
       display: flex;
       justify-content: space-between;
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--text-muted);
     }
 
+    .summary-line strong { color: var(--text); }
     .summary-line.discount { color: var(--success); font-weight: 700; }
     .summary-line.total {
       font-size: 19px;
@@ -730,12 +750,9 @@
       font-weight: 800;
       cursor: pointer;
     }
+    .submit-final-btn:disabled { opacity: 0.6; cursor: wait; }
 
-    .submit-final-btn:disabled {
-      opacity: 0.6;
-      cursor: wait;
-    }
-
+    /* 영수증 모달 */
     .receipt-card {
       width: 100%;
       max-width: 440px;
@@ -768,11 +785,7 @@
       margin-bottom: 8px;
     }
 
-    .receipt-label {
-      font-size: 13px;
-      font-weight: 700;
-      color: #64748b;
-    }
+    .receipt-label { font-size: 13px; font-weight: 700; color: #64748b; }
 
     .receipt-order-no {
       font-size: 38px;
@@ -789,16 +802,23 @@
       padding: 12px 14px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      font-size: 14px;
+      gap: 7px;
+      font-size: 13.5px;
     }
 
-    .receipt-meta-row {
-      display: flex;
-      justify-content: space-between;
+    .receipt-meta-row { display: flex; justify-content: space-between; gap: 10px; }
+    .receipt-meta-row span:first-child { color: #64748b; flex-shrink: 0; }
+    .receipt-meta-row span:last-child { font-weight: 800; text-align: right; }
+
+    .ticket-chip {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #ffe4e6;
+      color: #be123c;
+      font-size: 12px;
+      font-weight: 800;
     }
-    .receipt-meta-row span:first-child { color: #64748b; }
-    .receipt-meta-row span:last-child { font-weight: 800; }
 
     .receipt-items {
       margin: 16px 0;
@@ -825,7 +845,7 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .receipt-total-label { font-size: 15px; font-weight: 800; }
@@ -837,42 +857,47 @@
       color: #be123c;
       border-radius: 12px;
       padding: 12px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       text-align: center;
       line-height: 1.5;
       margin-bottom: 14px;
     }
 
+    .receipt-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .save-img-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      background: #0f172a;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .save-img-btn:active { transform: scale(0.98); }
+
     .new-order-btn {
       width: 100%;
-      padding: 13px;
+      padding: 12px;
       border-radius: 12px;
       border: 1.5px solid #cbd5e1;
       background: #fff;
-      color: #334155;
+      color: #475569;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .img-preview-box {
-      max-width: 92vw;
-      max-height: 85vh;
-      text-align: center;
-    }
-    .img-preview-box img {
-      max-width: 100%;
-      max-height: 75vh;
-      border-radius: 16px;
-      object-fit: contain;
-    }
-    .img-preview-caption {
-      color: #fff;
-      font-weight: 700;
-      margin-top: 10px;
-      font-size: 15px;
-    }
+    .img-preview-box { max-width: 92vw; max-height: 85vh; text-align: center; }
+    .img-preview-box img { max-width: 100%; max-height: 75vh; border-radius: 16px; object-fit: contain; }
+    .img-preview-caption { color: #fff; font-weight: 700; margin-top: 10px; font-size: 15px; }
   </style>
 </head>
 <body>
@@ -891,6 +916,12 @@
         <button id="themeToggle" class="theme-btn" aria-label="테마 전환" title="다크/라이트 모드 전환">☀️</button>
       </div>
 
+      <!-- 최근 주문 영수증 다시 보기 -->
+      <button id="recentReceiptBtn" class="recent-receipt-btn" type="button">
+        <span id="recentReceiptLabel">🧾 최근 주문 영수증 다시 보기</span>
+        <span>열기 ›</span>
+      </button>
+
       <div class="price-banner">
         <div class="price-row">
           <span>베이직 체키</span>
@@ -905,16 +936,45 @@
         </div>
       </div>
 
-      <div class="input-group">
-        <label for="customerName">주문자 닉네임 (또는 성함) <span>*필수</span></label>
-        <input
-          type="text"
-          id="customerName"
-          class="nickname-input"
-          placeholder="예: 닉네임 또는 성함을 입력해 주세요"
-          maxlength="24"
-          autocomplete="off"
-        />
+      <!-- 주문자 정보 3종 -->
+      <div class="customer-form">
+        <div class="form-section-title">
+          주문자 정보
+          <span>*모두 필수 입력</span>
+        </div>
+
+        <div class="input-group">
+          <label for="customerName">이름 / 닉네임 <em>*</em></label>
+          <input
+            type="text"
+            id="customerName"
+            class="text-input"
+            placeholder="예: 홍길동 (또는 닉네임)"
+            maxlength="24"
+            autocomplete="name"
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="customerPhone">연락처 (전화번호) <em>*</em></label>
+          <input
+            type="tel"
+            id="customerPhone"
+            class="text-input"
+            placeholder="예: 010-1234-5678"
+            maxlength="13"
+            inputmode="numeric"
+            autocomplete="tel"
+          />
+        </div>
+
+        <div class="input-group">
+          <label>행사 참가권 종류 <em>*</em></label>
+          <div id="ticketGroup" class="ticket-grid" role="radiogroup" aria-label="행사 참가권 종류">
+            <button type="button" class="ticket-btn" data-ticket="일반입장">🎟️ 일반입장</button>
+            <button type="button" class="ticket-btn" data-ticket="촬영입장">📷 촬영입장</button>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -930,6 +990,7 @@
     </main>
   </div>
 
+  <!-- 하단 고정 장바구니 바 -->
   <div class="cart-bar-wrap">
     <div class="cart-bar">
       <div id="discountStatus" class="discount-status">
@@ -948,6 +1009,7 @@
     </div>
   </div>
 
+  <!-- 주문 확인 바텀시트 모달 -->
   <div id="cartModal" class="modal-backdrop">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -957,8 +1019,16 @@
       <div id="cartItemList" class="cart-list"></div>
       <div class="modal-summary">
         <div class="summary-line">
-          <span>주문자명</span>
+          <span>이름 / 닉네임</span>
           <strong id="modalCustomerName">-</strong>
+        </div>
+        <div class="summary-line">
+          <span>연락처</span>
+          <strong id="modalCustomerPhone">-</strong>
+        </div>
+        <div class="summary-line">
+          <span>참가권 종류</span>
+          <strong id="modalTicketType">-</strong>
         </div>
         <div class="summary-line">
           <span>총 수량</span>
@@ -977,6 +1047,7 @@
     </div>
   </div>
 
+  <!-- 주문 완료 영수증 모달 -->
   <div id="receiptModal" class="modal-backdrop center">
     <div class="receipt-card">
       <div class="receipt-top">
@@ -988,8 +1059,16 @@
 
       <div class="receipt-meta">
         <div class="receipt-meta-row">
-          <span>주문자명</span>
+          <span>이름 / 닉네임</span>
           <span id="rcpCustomer">-</span>
+        </div>
+        <div class="receipt-meta-row">
+          <span>연락처</span>
+          <span id="rcpPhone">-</span>
+        </div>
+        <div class="receipt-meta-row">
+          <span>참가권 종류</span>
+          <span><span id="rcpTicket" class="ticket-chip">-</span></span>
         </div>
         <div class="receipt-meta-row">
           <span>총 수량</span>
@@ -1009,14 +1088,18 @@
       </div>
 
       <div class="receipt-notice">
-        메인데스크 직원에게 이 화면을 그대로 보여주시고<br />
-        현금 · 계좌이체 · 카드 결제를 진행해 주세요! (화면 캡처 권장)
+        메인데스크 직원에게 이 영수증을 보여주시고<br />
+        현금 · 계좌이체 · 카드 결제를 진행해 주세요!
       </div>
 
-      <button id="newOrderBtn" class="new-order-btn">새 주문 작성하기</button>
+      <div class="receipt-actions">
+        <button id="saveReceiptImgBtn" class="save-img-btn" type="button">📸 영수증 이미지로 저장</button>
+        <button id="newOrderBtn" class="new-order-btn" type="button">닫기 / 새 주문 작성하기</button>
+      </div>
     </div>
   </div>
 
+  <!-- 이미지 확대 보기 모달 -->
   <div id="imgModal" class="modal-backdrop center">
     <div class="img-preview-box">
       <img id="imgPreviewEl" src="" alt="포즈 예시" referrerpolicy="no-referrer" />
@@ -1027,7 +1110,6 @@
   <script>
     // =========================================================================
     // ★ [여기만 수정!] 아래 따옴표 안에 본인 구글 앱스 스크립트 웹앱 URL을 넣으세요!
-    // 예: 'https://script.google.com/macros/s/AKfycb.../exec'
     // =========================================================================
     const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxxevm707IOz9qUTYi6FXq5JqFSN0XpmQMsFQHQlZQXqj6UQpOJTVM4TRsQNoWPsjftzA/exec';
 
@@ -1037,6 +1119,8 @@
       BULK_THRESHOLD: 3,
       BULK_DISCOUNT: 1000
     };
+
+    const STORAGE_KEY_RECEIPT = 'ncl_cheki_last_receipt_v1';
 
     const FALLBACK_DEMO_MENU = [
       { id: '1조_마가린_베이직_브이', group: '1조', model: '마가린', time: '13:00~13:20', grade: '베이직', pose: '브이', imageUrl: '', soldOut: false },
@@ -1061,6 +1145,8 @@
     let modelList = [];
     let activeModelKey = '';
     let cart = {};
+    let selectedTicketType = '';
+    let currentReceipt = null;
     let isDemoMode = false;
 
     const formatWon = (num) => Number(num).toLocaleString('ko-KR') + '원';
@@ -1073,6 +1159,35 @@
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
     }
+
+    // 전화번호 자동 하이픈 포맷
+    function formatPhoneNumber(raw) {
+      const digits = String(raw || '').replace(/[^0-9]/g, '').slice(0, 11);
+      if (digits.startsWith('02')) {
+        if (digits.length <= 2) return digits;
+        if (digits.length <= 5) return `${digits.slice(0, 2)}-${digits.slice(2)}`;
+        if (digits.length <= 9) return `${digits.slice(0, 2)}-${digits.slice(2, 5)}-${digits.slice(5)}`;
+        return `${digits.slice(0, 2)}-${digits.slice(2, 6)}-${digits.slice(6, 10)}`;
+      }
+      if (digits.length <= 3) return digits;
+      if (digits.length <= 7) return `${digits.slice(0, 3)}-${digits.slice(3)}`;
+      return `${digits.slice(0, 3)}-${digits.slice(3, 7)}-${digits.slice(7)}`;
+    }
+
+    document.getElementById('customerPhone').addEventListener('input', (e) => {
+      e.target.value = formatPhoneNumber(e.target.value);
+    });
+
+    // 참가권 종류 선택 토글
+    document.getElementById('ticketGroup').addEventListener('click', (e) => {
+      const btn = e.target.closest('.ticket-btn');
+      if (!btn) return;
+      selectedTicketType = btn.dataset.ticket;
+      document.querySelectorAll('.ticket-btn').forEach((b) => {
+        b.classList.toggle('active', b === btn);
+      });
+      document.getElementById('ticketGroup').classList.remove('shake');
+    });
 
     function extractDriveId(url) {
       if (!url) return '';
@@ -1313,7 +1428,6 @@
       }
     }
 
-    // 이벤트 위임으로 버튼 및 이미지 확대 안전 처리
     document.getElementById('menuContainer').addEventListener('click', (e) => {
       const cartBtn = e.target.closest('[data-cart-id]');
       if (cartBtn) {
@@ -1362,20 +1476,44 @@
       }
     }
 
-    document.getElementById('openCartBtn').addEventListener('click', () => {
+    function triggerShake(el) {
+      el.classList.remove('shake');
+      void el.offsetWidth;
+      el.classList.add('shake');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function validateCustomerInfo() {
       const nameInput = document.getElementById('customerName');
+      const phoneInput = document.getElementById('customerPhone');
+      const ticketGroup = document.getElementById('ticketGroup');
+
       const customerName = nameInput.value.trim();
+      const customerPhone = phoneInput.value.trim();
+      const phoneDigits = customerPhone.replace(/[^0-9]/g, '');
 
       if (!customerName) {
         nameInput.focus();
-        nameInput.classList.remove('shake');
-        void nameInput.offsetWidth;
-        nameInput.classList.add('shake');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        alert('먼저 상단에 주문자 닉네임(또는 성함)을 입력해 주세요!');
-        return;
+        triggerShake(nameInput);
+        alert('상단에 이름 / 닉네임을 입력해 주세요!');
+        return null;
       }
+      if (phoneDigits.length < 9) {
+        phoneInput.focus();
+        triggerShake(phoneInput);
+        alert('올바른 연락처(전화번호)를 입력해 주세요! (예: 010-1234-5678)');
+        return null;
+      }
+      if (!selectedTicketType) {
+        triggerShake(ticketGroup);
+        alert('행사 참가권 종류(일반입장 / 촬영입장)를 선택해 주세요!');
+        return null;
+      }
+      return { customerName, customerPhone, ticketType: selectedTicketType };
+    }
 
+    document.getElementById('openCartBtn').addEventListener('click', () => {
+      if (!validateCustomerInfo()) return;
       renderCartModalContent();
       document.getElementById('cartModal').classList.add('open');
     });
@@ -1404,6 +1542,8 @@
       `).join('');
 
       document.getElementById('modalCustomerName').textContent = document.getElementById('customerName').value.trim();
+      document.getElementById('modalCustomerPhone').textContent = document.getElementById('customerPhone').value.trim();
+      document.getElementById('modalTicketType').textContent = selectedTicketType;
       document.getElementById('modalTotalQty').textContent = `${calc.totalQty}장`;
       document.getElementById('modalFinalAmount').textContent = formatWon(calc.finalTotal);
 
@@ -1422,16 +1562,17 @@
 
     document.getElementById('submitOrderBtn').addEventListener('click', async () => {
       const btn = document.getElementById('submitOrderBtn');
-      const customerName = document.getElementById('customerName').value.trim();
+      const info = validateCustomerInfo();
       const calc = calculateCart();
-
-      if (!customerName || calc.totalQty === 0) return;
+      if (!info || calc.totalQty === 0) return;
 
       btn.disabled = true;
       btn.textContent = '주문서를 전송하는 중...';
 
       const payload = {
-        customerName,
+        customerName: info.customerName,
+        customerPhone: info.customerPhone,
+        ticketType: info.ticketType,
         items: calc.items.map((i) => ({
           group: i.group,
           model: i.model,
@@ -1446,11 +1587,13 @@
         let receipt;
 
         if (isDemoMode) {
-          await new Promise((r) => setTimeout(r, 600));
+          await new Promise((r) => setTimeout(r, 500));
           receipt = {
             orderNumber: 'DEMO-001',
             orderTime: new Date().toLocaleString('ko-KR'),
-            customerName,
+            customerName: info.customerName,
+            customerPhone: info.customerPhone,
+            ticketType: info.ticketType,
             items: calc.items,
             totalQty: calc.totalQty,
             isDiscounted: calc.isDiscounted,
@@ -1471,6 +1614,12 @@
           receipt = data.receipt;
         }
 
+        // 최근 영수증 로컬 저장
+        try {
+          localStorage.setItem(STORAGE_KEY_RECEIPT, JSON.stringify(receipt));
+        } catch (e) {}
+        updateRecentReceiptBanner();
+
         document.getElementById('cartModal').classList.remove('open');
         showReceipt(receipt);
       } catch (err) {
@@ -1482,9 +1631,12 @@
     });
 
     function showReceipt(receipt) {
+      currentReceipt = receipt;
       document.getElementById('rcpOrderNo').textContent = receipt.orderNumber;
       document.getElementById('rcpTime').textContent = receipt.orderTime;
       document.getElementById('rcpCustomer').textContent = receipt.customerName;
+      document.getElementById('rcpPhone').textContent = receipt.customerPhone || '-';
+      document.getElementById('rcpTicket').textContent = receipt.ticketType || '-';
       document.getElementById('rcpTotalQty').textContent = `${receipt.totalQty}장`;
       document.getElementById('rcpTotalAmount').textContent = formatWon(receipt.totalAmount);
 
@@ -1509,12 +1661,278 @@
       document.getElementById('receiptModal').classList.add('open');
     }
 
-    document.getElementById('newOrderBtn').addEventListener('click', () => {
-      if (!confirm('영수증 화면을 닫고 새 주문을 작성하시겠습니까?\n(결제 전이라면 먼저 화면을 캡처해 주세요!)')) {
-        return;
+    // 최근 영수증 배너 갱신
+    function updateRecentReceiptBanner() {
+      const btn = document.getElementById('recentReceiptBtn');
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_RECEIPT);
+        if (!saved) {
+          btn.classList.remove('show');
+          return;
+        }
+        const rcp = JSON.parse(saved);
+        if (rcp && rcp.orderNumber) {
+          document.getElementById('recentReceiptLabel').textContent =
+            `🧾 최근 주문 영수증 보기 (${rcp.orderNumber} · ${formatWon(rcp.totalAmount)})`;
+          btn.classList.add('show');
+        }
+      } catch (e) {
+        btn.classList.remove('show');
       }
-      cart = {};
+    }
+
+    document.getElementById('recentReceiptBtn').addEventListener('click', () => {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_RECEIPT);
+        if (saved) showReceipt(JSON.parse(saved));
+      } catch (e) {}
+    });
+
+    // 순수 Canvas로 고해상도 영수증 PNG 이미지 생성 및 저장
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function wrapCanvasText(ctx, text, maxWidth) {
+      const chars = Array.from(String(text || ''));
+      const lines = [];
+      let line = '';
+      for (const ch of chars) {
+        const test = line + ch;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = ch;
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function generateReceiptCanvas(receipt) {
+      const W = 820;
+      const pad = 48;
+      const contentW = W - pad * 2;
+      const fontBase = '"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, sans-serif';
+
+      // 사전 높이 계산
+      const tmp = document.createElement('canvas').getContext('2d');
+      tmp.font = `700 24px ${fontBase}`;
+      const wrappedItems = receipt.items.map((item) => {
+        const title = `[${item.group} ${item.model}] ${item.grade} - ${item.pose}`;
+        const lines = wrapCanvasText(tmp, title, contentW - 180);
+        return { ...item, lines };
+      });
+
+      const itemsHeight = wrappedItems.reduce((sum, it) => sum + it.lines.length * 32 + 44, 0);
+      const discountH = receipt.isDiscounted ? 42 : 0;
+      const H = 560 + itemsHeight + discountH + 210;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      // 배경
+      ctx.fillStyle = '#f1f5f9';
+      ctx.fillRect(0, 0, W, H);
+
+      // 흰색 영수증 카드
+      drawRoundedRect(ctx, 24, 24, W - 48, H - 48, 32);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+
+      // 상단 배지
+      let y = 84;
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#e11d67';
+      ctx.font = `800 22px ${fontBase}`;
+      ctx.fillText('NCL FESTA · 현장 체키 주문 영수증', W / 2, y);
+
+      // 주문번호
+      y += 74;
+      ctx.fillStyle = '#e11d67';
+      ctx.font = `900 72px ${fontBase}`;
+      ctx.fillText(receipt.orderNumber, W / 2, y);
+
+      // 주문일시
+      y += 40;
+      ctx.fillStyle = '#64748b';
+      ctx.font = `600 22px ${fontBase}`;
+      ctx.fillText(receipt.orderTime, W / 2, y);
+
+      // 점선 구분선
+      y += 32;
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([10, 8]);
+      ctx.beginPath();
+      ctx.moveTo(pad, y);
+      ctx.lineTo(W - pad, y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // 주문자 정보 박스
+      y += 28;
+      const metaBoxH = 196;
+      drawRoundedRect(ctx, pad, y, contentW, metaBoxH, 20);
+      ctx.fillStyle = '#f8fafc';
+      ctx.fill();
+
+      const metaRows = [
+        ['이름 / 닉네임', receipt.customerName || '-'],
+        ['연락처', receipt.customerPhone || '-'],
+        ['참가권 종류', receipt.ticketType || '-'],
+        ['총 수량', `${receipt.totalQty}장`]
+      ];
+      let my = y + 44;
+      for (const [label, val] of metaRows) {
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#64748b';
+        ctx.font = `600 23px ${fontBase}`;
+        ctx.fillText(label, pad + 24, my);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = label === '참가권 종류' ? '#be123c' : '#0f172a';
+        ctx.font = `800 24px ${fontBase}`;
+        ctx.fillText(val, W - pad - 24, my);
+        my += 42;
+      }
+
+      // 주문 내역 리스트
+      y += metaBoxH + 42;
+      for (const it of wrappedItems) {
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#0f172a';
+        ctx.font = `700 24px ${fontBase}`;
+        it.lines.forEach((line, idx) => {
+          ctx.fillText(line, pad, y + idx * 32);
+        });
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#0f172a';
+        ctx.font = `800 25px ${fontBase}`;
+        ctx.fillText(formatWon(it.subtotal), W - pad, y);
+
+        const subY = y + it.lines.length * 32 + 2;
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#64748b';
+        ctx.font = `500 20px ${fontBase}`;
+        ctx.fillText(`${formatWon(it.appliedUnitPrice)} × ${it.qty}장`, pad, subY);
+
+        y = subY + 42;
+      }
+
+      // 점선 구분선
+      y += 4;
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([10, 8]);
+      ctx.beginPath();
+      ctx.moveTo(pad, y);
+      ctx.lineTo(W - pad, y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // 할인 표시
+      if (receipt.isDiscounted) {
+        y += 42;
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#059669';
+        ctx.font = `700 23px ${fontBase}`;
+        ctx.fillText(`3장 이상 다량 할인 적용 (-${formatWon(receipt.totalDiscount)})`, W - pad, y);
+      }
+
+      // 총 결제 금액
+      y += 58;
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#0f172a';
+      ctx.font = `800 28px ${fontBase}`;
+      ctx.fillText('총 결제 금액', pad, y);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#0f172a';
+      ctx.font = `900 46px ${fontBase}`;
+      ctx.fillText(formatWon(receipt.totalAmount), W - pad, y);
+
+      // 하단 안내 박스
+      y += 38;
+      drawRoundedRect(ctx, pad, y, contentW, 92, 18);
+      ctx.fillStyle = '#fff1f2';
+      ctx.fill();
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#be123c';
+      ctx.font = `700 22px ${fontBase}`;
+      ctx.fillText('메인데스크 직원에게 이 이미지를 보여주시고', W / 2, y + 38);
+      ctx.fillText('현금 · 계좌이체 · 카드 결제를 진행해 주세요.', W / 2, y + 70);
+
+      return canvas;
+    }
+
+    document.getElementById('saveReceiptImgBtn').addEventListener('click', async () => {
+      if (!currentReceipt) return;
+      const btn = document.getElementById('saveReceiptImgBtn');
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '영수증 이미지 생성 중...';
+
+      try {
+        const canvas = generateReceiptCanvas(currentReceipt);
+        const fileName = `NCL_체키영수증_${currentReceipt.orderNumber}.png`;
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+
+        // 모바일(특히 아이폰)에서 네이티브 공유 → '이미지 저장' 지원 시 우선 사용
+        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+        if (isMobile && blob && navigator.share && navigator.canShare) {
+          const file = new File([blob], fileName, { type: 'image/png' });
+          if (navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share({
+                files: [file],
+                title: `NCL FESTA 체키 주문 영수증 (${currentReceipt.orderNumber})`
+              });
+              btn.textContent = '✅ 영수증 저장/공유 완료';
+              setTimeout(() => { btn.textContent = originalText; btn.disabled = false; }, 1600);
+              return;
+            } catch (shareErr) {
+              if (shareErr && shareErr.name === 'AbortError') {
+                btn.textContent = originalText;
+                btn.disabled = false;
+                return;
+              }
+            }
+          }
+        }
+
+        // 일반 다운로드 (PC / 안드로이드 / 폴백)
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+
+        btn.textContent = '✅ 이미지가 저장되었습니다!';
+        setTimeout(() => { btn.textContent = originalText; btn.disabled = false; }, 1800);
+      } catch (err) {
+        alert('이미지 저장에 실패했습니다. 화면 캡처를 이용해 주세요.\n' + err.message);
+        btn.textContent = originalText;
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('newOrderBtn').addEventListener('click', () => {
       document.getElementById('receiptModal').classList.remove('open');
+      cart = {};
       renderAll();
     });
 
@@ -1536,6 +1954,7 @@
       themeToggle.textContent = nextTheme === 'dark' ? '☀️' : '🌙';
     });
 
+    updateRecentReceiptBanner();
     loadMenu();
   </script>
 </body>
