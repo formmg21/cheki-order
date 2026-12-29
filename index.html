@@ -135,7 +135,6 @@
       flex-shrink: 0;
     }
 
-    /* 최근 영수증 다시 보기 바 */
     .recent-receipt-btn {
       display: none;
       width: 100%;
@@ -180,7 +179,6 @@
       margin-top: 2px;
     }
 
-    /* 주문자 정보 3종 영역 */
     .customer-form {
       display: flex;
       flex-direction: column;
@@ -237,7 +235,6 @@
       box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
-    /* 참가권 종류 토글 */
     .ticket-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -351,7 +348,57 @@
     }
 
     main {
-      padding: 18px 16px;
+      padding: 14px 16px 20px;
+    }
+
+    /* 보기 방식 전환 툴바 */
+    .menu-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .toolbar-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .view-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .view-toggle-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .view-toggle-btn svg {
+      width: 14px;
+      height: 14px;
     }
 
     .section-header {
@@ -361,7 +408,8 @@
       margin: 6px 0 12px;
     }
 
-    .section-header + .pose-grid {
+    .section-header + .pose-grid,
+    .section-header + .pose-list {
       margin-bottom: 26px;
     }
 
@@ -391,6 +439,7 @@
       font-weight: 600;
     }
 
+    /* ========== 1. 큰 이미지 카드형 (Grid) ========== */
     .pose-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -426,6 +475,156 @@
       display: block;
     }
 
+    .pose-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pose-name {
+      font-size: 15px;
+      font-weight: 800;
+      word-break: keep-all;
+    }
+
+    .pose-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .pose-price {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .price-current { font-size: 14.5px; font-weight: 800; color: var(--text); }
+    .price-current.discounted { color: var(--accent); }
+    .price-origin { font-size: 11.5px; color: var(--text-muted); text-decoration: line-through; }
+
+    /* ========== 2. 목록형 (왼쪽 아이콘 + 오른쪽 설명·가격) ========== */
+    .pose-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pose-list-item {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 11px;
+      display: flex;
+      align-items: stretch;
+      gap: 12px;
+      transition: border-color 0.2s;
+    }
+
+    .pose-list-item.in-cart { border-color: var(--accent); }
+    .pose-list-item.sold-out { opacity: 0.55; }
+
+    .pose-list-thumb {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      border-radius: 12px;
+      background: var(--surface-elevated);
+      overflow: hidden;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .pose-list-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pose-list-thumb .placeholder-box {
+      padding: 6px;
+      gap: 3px;
+    }
+    .pose-list-thumb .placeholder-box svg { width: 22px; height: 22px; }
+    .pose-list-thumb .placeholder-box span { font-size: 9.5px; }
+
+    .pose-list-thumb .sold-out-overlay {
+      font-size: 11px;
+      letter-spacing: 0.02em;
+      text-align: center;
+      padding: 4px;
+    }
+
+    .zoom-hint {
+      position: absolute;
+      right: 5px;
+      bottom: 5px;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.68);
+      color: #fff;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .pose-list-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pose-list-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pose-list-bottom .pose-price {
+      margin-top: 0;
+      flex-wrap: wrap;
+    }
+
+    .pose-list-action {
+      flex-shrink: 0;
+    }
+
+    .pose-list-action .add-btn {
+      width: auto;
+      min-width: 68px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+    }
+
+    .pose-list-action .stepper {
+      min-width: 86px;
+    }
+
+    .pose-list-action .stepper button {
+      width: 28px;
+      height: 31px;
+      font-size: 16px;
+    }
+
+    .pose-list-action .stepper span {
+      font-size: 13.5px;
+    }
+
+    /* 공통 플레이스홀더 & 버튼 */
     .placeholder-box {
       width: 100%;
       height: 100%;
@@ -454,32 +653,6 @@
       font-size: 14px;
       letter-spacing: 0.08em;
     }
-
-    .pose-body {
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .pose-name {
-      font-size: 15px;
-      font-weight: 800;
-      word-break: keep-all;
-    }
-
-    .pose-price {
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-      margin-top: 3px;
-    }
-
-    .price-current { font-size: 14px; font-weight: 800; color: var(--text); }
-    .price-current.discounted { color: var(--accent); }
-    .price-origin { font-size: 11.5px; color: var(--text-muted); text-decoration: line-through; }
 
     .add-btn {
       width: 100%;
@@ -752,7 +925,6 @@
     }
     .submit-final-btn:disabled { opacity: 0.6; cursor: wait; }
 
-    /* 영수증 모달 */
     .receipt-card {
       width: 100%;
       max-width: 440px;
@@ -864,11 +1036,7 @@
       margin-bottom: 14px;
     }
 
-    .receipt-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .receipt-actions { display: flex; flex-direction: column; gap: 8px; }
 
     .save-img-btn {
       width: 100%;
@@ -916,7 +1084,6 @@
         <button id="themeToggle" class="theme-btn" aria-label="테마 전환" title="다크/라이트 모드 전환">☀️</button>
       </div>
 
-      <!-- 최근 주문 영수증 다시 보기 -->
       <button id="recentReceiptBtn" class="recent-receipt-btn" type="button">
         <span id="recentReceiptLabel">🧾 최근 주문 영수증 다시 보기</span>
         <span>열기 ›</span>
@@ -936,7 +1103,6 @@
         </div>
       </div>
 
-      <!-- 주문자 정보 3종 -->
       <div class="customer-form">
         <div class="form-section-title">
           주문자 정보
@@ -982,15 +1148,42 @@
       <div id="modelTabs" class="model-tabs"></div>
     </nav>
 
-    <main id="menuContainer">
-      <div class="state-box">
-        <div class="spinner"></div>
-        <p>최신 체키 메뉴를 불러오는 중입니다...</p>
+    <main>
+      <div class="menu-toolbar">
+        <span class="toolbar-hint">썸네일을 누르면 예시 사진이 확대됩니다</span>
+        <div id="viewToggle" class="view-toggle" role="group" aria-label="보기 방식 선택">
+          <button type="button" class="view-toggle-btn" data-view="list">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="8" y1="6" x2="21" y2="6"></line>
+              <line x1="8" y1="12" x2="21" y2="12"></line>
+              <line x1="8" y1="18" x2="21" y2="18"></line>
+              <circle cx="4" cy="6" r="1.2" fill="currentColor"></circle>
+              <circle cx="4" cy="12" r="1.2" fill="currentColor"></circle>
+              <circle cx="4" cy="18" r="1.2" fill="currentColor"></circle>
+            </svg>
+            목록
+          </button>
+          <button type="button" class="view-toggle-btn" data-view="grid">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+            크게
+          </button>
+        </div>
+      </div>
+
+      <div id="menuContainer">
+        <div class="state-box">
+          <div class="spinner"></div>
+          <p>최신 체키 메뉴를 불러오는 중입니다...</p>
+        </div>
       </div>
     </main>
   </div>
 
-  <!-- 하단 고정 장바구니 바 -->
   <div class="cart-bar-wrap">
     <div class="cart-bar">
       <div id="discountStatus" class="discount-status">
@@ -1009,7 +1202,6 @@
     </div>
   </div>
 
-  <!-- 주문 확인 바텀시트 모달 -->
   <div id="cartModal" class="modal-backdrop">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -1047,7 +1239,6 @@
     </div>
   </div>
 
-  <!-- 주문 완료 영수증 모달 -->
   <div id="receiptModal" class="modal-backdrop center">
     <div class="receipt-card">
       <div class="receipt-top">
@@ -1099,7 +1290,6 @@
     </div>
   </div>
 
-  <!-- 이미지 확대 보기 모달 -->
   <div id="imgModal" class="modal-backdrop center">
     <div class="img-preview-box">
       <img id="imgPreviewEl" src="" alt="포즈 예시" referrerpolicy="no-referrer" />
@@ -1121,6 +1311,24 @@
     };
 
     const STORAGE_KEY_RECEIPT = 'ncl_cheki_last_receipt_v1';
+    const STORAGE_KEY_VIEW = 'ncl_cheki_view_mode_v1';
+
+    // 포즈별 기본 설명 (목록형 표시용)
+    const DEFAULT_POSE_DESCRIPTIONS = {
+      '브이': '기본 포즈 · 사인 & 짧은 메시지 포함',
+      '손하트': '모델과 함께 손하트 · 사인 & 메시지 포함',
+      '볼하트': '귀여운 볼하트 연출 · 사인 & 메시지 포함',
+      '머리 위 하트': '두 사람이 함께 만드는 머리 위 큰 하트',
+      '커플하트': '손 하트 프레임 연출 · 사인 & 메시지 포함',
+      '손깍지': '스페셜 요청 포즈 · 모델과 손깍지 연출',
+      '어깨에 기대기': '스페셜 요청 포즈 · 어깨에 기대는 연출',
+      '머리 쓰담': '스페셜 요청 포즈 · 머리 쓰담 연출',
+      '볼꼬집기': '스페셜 요청 포즈 · 볼꼬집기 연출',
+      '멱살잡기(시늉)': '스페셜 요청 포즈 · 멱살잡기 시늉 연출',
+      '인간 의자': '스페셜 요청 포즈 · 인간 의자(人間椅子) 연출',
+      '발로 밟는 시늉': '스페셜 요청 포즈 · 발로 밟는 시늉 연출',
+      '기타 포즈 요청': '거절 시 다른 스페셜 요청 포즈로 대체'
+    };
 
     const FALLBACK_DEMO_MENU = [
       { id: '1조_마가린_베이직_브이', group: '1조', model: '마가린', time: '13:00~13:20', grade: '베이직', pose: '브이', imageUrl: '', soldOut: false },
@@ -1137,7 +1345,7 @@
           <circle cx="8.5" cy="10.5" r="1.5"></circle>
           <path d="M21 16l-5-5L5 21"></path>
         </svg>
-        <span>예시 이미지 준비중</span>
+        <span>이미지 준비중</span>
       </div>
     `;
 
@@ -1148,6 +1356,13 @@
     let selectedTicketType = '';
     let currentReceipt = null;
     let isDemoMode = false;
+
+    // 기본 보기 모드: 'list' (목록형) / 'grid' (큰 이미지형)
+    let viewMode = 'list';
+    try {
+      const savedView = localStorage.getItem(STORAGE_KEY_VIEW);
+      if (savedView === 'list' || savedView === 'grid') viewMode = savedView;
+    } catch (e) {}
 
     const formatWon = (num) => Number(num).toLocaleString('ko-KR') + '원';
 
@@ -1160,7 +1375,18 @@
         .replace(/'/g, '&#39;');
     }
 
-    // 전화번호 자동 하이픈 포맷
+    function getPoseDescription(item) {
+      if (item.description && String(item.description).trim()) {
+        return String(item.description).trim();
+      }
+      if (DEFAULT_POSE_DESCRIPTIONS[item.pose]) {
+        return DEFAULT_POSE_DESCRIPTIONS[item.pose];
+      }
+      return item.grade === '스페셜'
+        ? '스페셜 요청 포즈 (추가 +30,000원)'
+        : '기본 포즈 (추가 요금 없음 · 사인 포함)';
+    }
+
     function formatPhoneNumber(raw) {
       const digits = String(raw || '').replace(/[^0-9]/g, '').slice(0, 11);
       if (digits.startsWith('02')) {
@@ -1178,7 +1404,6 @@
       e.target.value = formatPhoneNumber(e.target.value);
     });
 
-    // 참가권 종류 선택 토글
     document.getElementById('ticketGroup').addEventListener('click', (e) => {
       const btn = e.target.closest('.ticket-btn');
       if (!btn) return;
@@ -1187,6 +1412,26 @@
         b.classList.toggle('active', b === btn);
       });
       document.getElementById('ticketGroup').classList.remove('shake');
+    });
+
+    // 보기 모드 전환 이벤트
+    function syncViewToggleUI() {
+      document.querySelectorAll('#viewToggle .view-toggle-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.view === viewMode);
+      });
+    }
+
+    document.getElementById('viewToggle').addEventListener('click', (e) => {
+      const btn = e.target.closest('.view-toggle-btn');
+      if (!btn) return;
+      const next = btn.dataset.view;
+      if (next === viewMode) return;
+      viewMode = next;
+      try {
+        localStorage.setItem(STORAGE_KEY_VIEW, viewMode);
+      } catch (err) {}
+      syncViewToggleUI();
+      renderMenuCards();
     });
 
     function extractDriveId(url) {
@@ -1310,6 +1555,7 @@
     }
 
     function renderAll() {
+      syncViewToggleUI();
       renderModelTabs();
       renderMenuCards();
       renderCartBar();
@@ -1342,6 +1588,22 @@
       });
     }
 
+    function renderActionControl(item, qty) {
+      if (item.soldOut) {
+        return `<button class="add-btn" disabled>품절</button>`;
+      }
+      if (qty === 0) {
+        return `<button class="add-btn" data-cart-id="${escapeHtml(item.id)}" data-delta="1">+ 담기</button>`;
+      }
+      return `
+        <div class="stepper">
+          <button data-cart-id="${escapeHtml(item.id)}" data-delta="-1" aria-label="수량 감소">−</button>
+          <span>${qty}</span>
+          <button data-cart-id="${escapeHtml(item.id)}" data-delta="1" aria-label="수량 증가">+</button>
+        </div>
+      `;
+    }
+
     function renderMenuCards() {
       const container = document.getElementById('menuContainer');
       const items = menuData.filter((item) => `${item.group}_${item.model}` === activeModelKey);
@@ -1368,48 +1630,82 @@
             <span class="grade-pill ${gradeClass}">${grade === '스페셜' ? '👑 스페셜 체키' : '💖 베이직 체키'}</span>
             <span class="section-price-info">장당 ${formatWon(currentPrice)}</span>
           </div>
-          <div class="pose-grid">
-            ${gradeItems.map((item) => {
-              const qty = cart[item.id] || 0;
-              const driveId = extractDriveId(item.imageUrl);
-              const imgUrl = normalizeImageUrl(item.imageUrl);
-              const fallbackUrl = driveId ? `https://lh3.googleusercontent.com/d/${driveId}=w800` : '';
-              const thumbContent = imgUrl
-                ? `<img src="${escapeHtml(imgUrl)}" data-fallback="${escapeHtml(fallbackUrl)}" alt="${escapeHtml(item.pose)}" loading="lazy" referrerpolicy="no-referrer" onerror="handleImgError(this)" />`
-                : PLACEHOLDER_HTML;
+        `;
 
-              return `
-                <article class="pose-card ${qty > 0 ? 'in-cart' : ''} ${item.soldOut ? 'sold-out' : ''}">
-                  <div class="pose-thumb" ${imgUrl ? `data-preview-url="${escapeHtml(imgUrl)}" data-preview-caption="${escapeHtml(item.model + ' - ' + item.pose)}"` : ''}>
-                    ${thumbContent}
-                    ${item.soldOut ? '<div class="sold-out-overlay">품절 (SOLD OUT)</div>' : ''}
-                  </div>
-                  <div class="pose-body">
-                    <div>
-                      <div class="pose-name">${escapeHtml(item.pose)}</div>
-                      <div class="pose-price">
-                        <span class="price-current ${calc.isDiscounted ? 'discounted' : ''}">${formatWon(currentPrice)}</span>
-                        ${calc.isDiscounted ? `<span class="price-origin">${formatWon(basePrice)}</span>` : ''}
+        if (viewMode === 'list') {
+          html += `
+            <div class="pose-list">
+              ${gradeItems.map((item) => {
+                const qty = cart[item.id] || 0;
+                const driveId = extractDriveId(item.imageUrl);
+                const imgUrl = normalizeImageUrl(item.imageUrl);
+                const fallbackUrl = driveId ? `https://lh3.googleusercontent.com/d/${driveId}=w800` : '';
+                const thumbContent = imgUrl
+                  ? `<img src="${escapeHtml(imgUrl)}" data-fallback="${escapeHtml(fallbackUrl)}" alt="${escapeHtml(item.pose)}" loading="lazy" referrerpolicy="no-referrer" onerror="handleImgError(this)" />`
+                  : PLACEHOLDER_HTML;
+                const desc = getPoseDescription(item);
+
+                return `
+                  <article class="pose-list-item ${qty > 0 ? 'in-cart' : ''} ${item.soldOut ? 'sold-out' : ''}">
+                    <div class="pose-list-thumb" ${imgUrl ? `data-preview-url="${escapeHtml(imgUrl)}" data-preview-caption="${escapeHtml(item.model + ' - ' + item.pose)}"` : ''}>
+                      ${thumbContent}
+                      ${imgUrl && !item.soldOut ? '<span class="zoom-hint">🔍</span>' : ''}
+                      ${item.soldOut ? '<div class="sold-out-overlay">품절</div>' : ''}
+                    </div>
+                    <div class="pose-list-content">
+                      <div>
+                        <div class="pose-name">${escapeHtml(item.pose)}</div>
+                        <div class="pose-desc">${escapeHtml(desc)}</div>
+                      </div>
+                      <div class="pose-list-bottom">
+                        <div class="pose-price">
+                          <span class="price-current ${calc.isDiscounted ? 'discounted' : ''}">${formatWon(currentPrice)}</span>
+                          ${calc.isDiscounted ? `<span class="price-origin">${formatWon(basePrice)}</span>` : ''}
+                        </div>
+                        <div class="pose-list-action">
+                          ${renderActionControl(item, qty)}
+                        </div>
                       </div>
                     </div>
-                    ${item.soldOut
-                      ? `<button class="add-btn" disabled>품절</button>`
-                      : qty === 0
-                        ? `<button class="add-btn" data-cart-id="${escapeHtml(item.id)}" data-delta="1">+ 담기</button>`
-                        : `
-                          <div class="stepper">
-                            <button data-cart-id="${escapeHtml(item.id)}" data-delta="-1" aria-label="수량 감소">−</button>
-                            <span>${qty}</span>
-                            <button data-cart-id="${escapeHtml(item.id)}" data-delta="1" aria-label="수량 증가">+</button>
-                          </div>
-                        `
-                    }
-                  </div>
-                </article>
-              `;
-            }).join('')}
-          </div>
-        `;
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else {
+          html += `
+            <div class="pose-grid">
+              ${gradeItems.map((item) => {
+                const qty = cart[item.id] || 0;
+                const driveId = extractDriveId(item.imageUrl);
+                const imgUrl = normalizeImageUrl(item.imageUrl);
+                const fallbackUrl = driveId ? `https://lh3.googleusercontent.com/d/${driveId}=w800` : '';
+                const thumbContent = imgUrl
+                  ? `<img src="${escapeHtml(imgUrl)}" data-fallback="${escapeHtml(fallbackUrl)}" alt="${escapeHtml(item.pose)}" loading="lazy" referrerpolicy="no-referrer" onerror="handleImgError(this)" />`
+                  : PLACEHOLDER_HTML;
+
+                return `
+                  <article class="pose-card ${qty > 0 ? 'in-cart' : ''} ${item.soldOut ? 'sold-out' : ''}">
+                    <div class="pose-thumb" ${imgUrl ? `data-preview-url="${escapeHtml(imgUrl)}" data-preview-caption="${escapeHtml(item.model + ' - ' + item.pose)}"` : ''}>
+                      ${thumbContent}
+                      ${item.soldOut ? '<div class="sold-out-overlay">품절 (SOLD OUT)</div>' : ''}
+                    </div>
+                    <div class="pose-body">
+                      <div>
+                        <div class="pose-name">${escapeHtml(item.pose)}</div>
+                        <div class="pose-price">
+                          <span class="price-current ${calc.isDiscounted ? 'discounted' : ''}">${formatWon(currentPrice)}</span>
+                          ${calc.isDiscounted ? `<span class="price-origin">${formatWon(basePrice)}</span>` : ''}
+                        </div>
+                      </div>
+                      ${renderActionControl(item, qty)}
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          `;
+        }
       }
 
       container.innerHTML = html;
@@ -1614,7 +1910,6 @@
           receipt = data.receipt;
         }
 
-        // 최근 영수증 로컬 저장
         try {
           localStorage.setItem(STORAGE_KEY_RECEIPT, JSON.stringify(receipt));
         } catch (e) {}
@@ -1661,7 +1956,6 @@
       document.getElementById('receiptModal').classList.add('open');
     }
 
-    // 최근 영수증 배너 갱신
     function updateRecentReceiptBanner() {
       const btn = document.getElementById('recentReceiptBtn');
       try {
@@ -1688,7 +1982,6 @@
       } catch (e) {}
     });
 
-    // 순수 Canvas로 고해상도 영수증 PNG 이미지 생성 및 저장
     function drawRoundedRect(ctx, x, y, w, h, r) {
       ctx.beginPath();
       ctx.moveTo(x + r, y);
@@ -1722,7 +2015,6 @@
       const contentW = W - pad * 2;
       const fontBase = '"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, sans-serif';
 
-      // 사전 높이 계산
       const tmp = document.createElement('canvas').getContext('2d');
       tmp.font = `700 24px ${fontBase}`;
       const wrappedItems = receipt.items.map((item) => {
@@ -1740,35 +2032,29 @@
       canvas.height = H;
       const ctx = canvas.getContext('2d');
 
-      // 배경
       ctx.fillStyle = '#f1f5f9';
       ctx.fillRect(0, 0, W, H);
 
-      // 흰색 영수증 카드
       drawRoundedRect(ctx, 24, 24, W - 48, H - 48, 32);
       ctx.fillStyle = '#ffffff';
       ctx.fill();
 
-      // 상단 배지
       let y = 84;
       ctx.textAlign = 'center';
       ctx.fillStyle = '#e11d67';
       ctx.font = `800 22px ${fontBase}`;
       ctx.fillText('NCL FESTA · 현장 체키 주문 영수증', W / 2, y);
 
-      // 주문번호
       y += 74;
       ctx.fillStyle = '#e11d67';
       ctx.font = `900 72px ${fontBase}`;
       ctx.fillText(receipt.orderNumber, W / 2, y);
 
-      // 주문일시
       y += 40;
       ctx.fillStyle = '#64748b';
       ctx.font = `600 22px ${fontBase}`;
       ctx.fillText(receipt.orderTime, W / 2, y);
 
-      // 점선 구분선
       y += 32;
       ctx.strokeStyle = '#cbd5e1';
       ctx.lineWidth = 3;
@@ -1779,7 +2065,6 @@
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // 주문자 정보 박스
       y += 28;
       const metaBoxH = 196;
       drawRoundedRect(ctx, pad, y, contentW, metaBoxH, 20);
@@ -1806,7 +2091,6 @@
         my += 42;
       }
 
-      // 주문 내역 리스트
       y += metaBoxH + 42;
       for (const it of wrappedItems) {
         ctx.textAlign = 'left';
@@ -1830,7 +2114,6 @@
         y = subY + 42;
       }
 
-      // 점선 구분선
       y += 4;
       ctx.strokeStyle = '#cbd5e1';
       ctx.lineWidth = 3;
@@ -1841,7 +2124,6 @@
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // 할인 표시
       if (receipt.isDiscounted) {
         y += 42;
         ctx.textAlign = 'right';
@@ -1850,7 +2132,6 @@
         ctx.fillText(`3장 이상 다량 할인 적용 (-${formatWon(receipt.totalDiscount)})`, W - pad, y);
       }
 
-      // 총 결제 금액
       y += 58;
       ctx.textAlign = 'left';
       ctx.fillStyle = '#0f172a';
@@ -1862,7 +2143,6 @@
       ctx.font = `900 46px ${fontBase}`;
       ctx.fillText(formatWon(receipt.totalAmount), W - pad, y);
 
-      // 하단 안내 박스
       y += 38;
       drawRoundedRect(ctx, pad, y, contentW, 92, 18);
       ctx.fillStyle = '#fff1f2';
@@ -1888,7 +2168,6 @@
         const fileName = `NCL_체키영수증_${currentReceipt.orderNumber}.png`;
         const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
 
-        // 모바일(특히 아이폰)에서 네이티브 공유 → '이미지 저장' 지원 시 우선 사용
         const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
         if (isMobile && blob && navigator.share && navigator.canShare) {
           const file = new File([blob], fileName, { type: 'image/png' });
@@ -1911,7 +2190,6 @@
           }
         }
 
-        // 일반 다운로드 (PC / 안드로이드 / 폴백)
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
@@ -1954,6 +2232,7 @@
       themeToggle.textContent = nextTheme === 'dark' ? '☀️' : '🌙';
     });
 
+    syncViewToggleUI();
     updateRecentReceiptBanner();
     loadMenu();
   </script>
