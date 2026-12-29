@@ -20,7 +20,6 @@
       --special-soft: rgba(168, 85, 247, 0.16);
       --success: #10b981;
       --success-soft: rgba(16, 185, 129, 0.15);
-      --warning: #f59e0b;
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
       --radius-lg: 18px;
       --radius-md: 12px;
@@ -41,7 +40,6 @@
       --special-soft: rgba(124, 58, 237, 0.1);
       --success: #059669;
       --success-soft: rgba(5, 150, 105, 0.12);
-      --warning: #d97706;
       --shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
     }
 
@@ -69,7 +67,6 @@
       position: relative;
     }
 
-    /* 데모 모드 배너 */
     .demo-banner {
       display: none;
       background: linear-gradient(90deg, #f59e0b, #ea580c);
@@ -81,7 +78,6 @@
     }
     .demo-banner.show { display: block; }
 
-    /* 헤더 */
     header {
       padding: 20px 18px 16px;
       background: var(--surface);
@@ -137,7 +133,6 @@
       flex-shrink: 0;
     }
 
-    /* 가격 안내 바 */
     .price-banner {
       background: var(--surface-elevated);
       border: 1px solid var(--border);
@@ -165,7 +160,6 @@
       margin-top: 2px;
     }
 
-    /* 닉네임 입력 */
     .input-group label {
       display: block;
       font-size: 12.5px;
@@ -207,7 +201,6 @@
       75% { transform: translateX(6px); }
     }
 
-    /* 모델 선택 탭 (스티키) */
     .model-tabs-wrap {
       position: sticky;
       top: 0;
@@ -275,7 +268,6 @@
       justify-content: center;
     }
 
-    /* 메뉴 영역 */
     main {
       padding: 18px 16px;
     }
@@ -341,7 +333,6 @@
       opacity: 0.55;
     }
 
-    /* 썸네일 & 플레이스홀더 */
     .pose-thumb {
       position: relative;
       width: 100%;
@@ -476,7 +467,6 @@
       font-weight: 800;
     }
 
-    /* 로딩 & 에러 */
     .state-box {
       text-align: center;
       padding: 60px 20px;
@@ -495,7 +485,6 @@
 
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* 하단 고정 장바구니 바 */
     .cart-bar-wrap {
       position: fixed;
       bottom: 0;
@@ -588,7 +577,6 @@
       cursor: not-allowed;
     }
 
-    /* 모달 공통 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -746,7 +734,6 @@
       cursor: wait;
     }
 
-    /* 영수증 모달 (전체 강조형) */
     .receipt-card {
       width: 100%;
       max-width: 440px;
@@ -867,7 +854,6 @@
       cursor: pointer;
     }
 
-    /* 이미지 확대 모달 */
     .img-preview-box {
       max-width: 92vw;
       max-height: 85vh;
@@ -889,16 +875,14 @@
 </head>
 <body>
   <div class="app-container">
-    <!-- 데모 모드 알림 (URL 미설정 시 자동 표시) -->
     <div id="demoBanner" class="demo-banner">
-      ⚠️ 데모 모드 실행 중 — index.html 상단의 GAS_WEB_APP_URL에 본인 웹앱 주소를 입력해 주세요.
+      ⚠️ 데모 모드 실행 중 — index.html의 GAS_WEB_APP_URL에 본인 웹앱 주소를 입력해 주세요.
     </div>
 
-    <!-- 상단 헤더 -->
     <header>
       <div class="header-top">
         <div>
-          <div class="event-badge">📸 LIVE CHEKI ORDER</div>
+          <div class="event-badge">📸 NCL FESTA · LIVE CHEKI</div>
           <h1 class="event-title">현장 체키 모바일 주문서</h1>
           <p class="event-desc">원하는 모델과 포즈를 담은 뒤, 완료 영수증을 메인데스크에 보여주세요.</p>
         </div>
@@ -932,12 +916,10 @@
       </div>
     </header>
 
-    <!-- 모델 선택 탭 -->
     <nav class="model-tabs-wrap">
       <div id="modelTabs" class="model-tabs"></div>
     </nav>
 
-    <!-- 포즈 목록 영역 -->
     <main id="menuContainer">
       <div class="state-box">
         <div class="spinner"></div>
@@ -946,7 +928,6 @@
     </main>
   </div>
 
-  <!-- 하단 고정 장바구니 바 -->
   <div class="cart-bar-wrap">
     <div class="cart-bar">
       <div id="discountStatus" class="discount-status">
@@ -965,7 +946,6 @@
     </div>
   </div>
 
-  <!-- 주문 확인 바텀시트 모달 -->
   <div id="cartModal" class="modal-backdrop">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -995,14 +975,13 @@
     </div>
   </div>
 
-  <!-- 주문 완료 영수증 모달 -->
   <div id="receiptModal" class="modal-backdrop center">
     <div class="receipt-card">
       <div class="receipt-top">
         <div class="receipt-check">✓</div>
         <div class="receipt-label">주문이 정상 접수되었습니다</div>
         <div id="rcpOrderNo" class="receipt-order-no">C-001</div>
-        <div id="rcpTime" class="receipt-label">2026-12-28 13:00:00</div>
+        <div id="rcpTime" class="receipt-label">-</div>
       </div>
 
       <div class="receipt-meta">
@@ -1036,21 +1015,20 @@
     </div>
   </div>
 
-  <!-- 이미지 확대 보기 모달 -->
   <div id="imgModal" class="modal-backdrop center">
     <div class="img-preview-box">
-      <img id="imgPreviewEl" src="" alt="포즈 예시" />
+      <img id="imgPreviewEl" src="" alt="포즈 예시" referrerpolicy="no-referrer" />
       <div id="imgPreviewCaption" class="img-preview-caption"></div>
     </div>
   </div>
 
   <script>
     // =========================================================================
-    // [필수 설정] 구글 앱스 스크립트 배포 후 발급받은 웹앱 URL을 아래에 붙여넣으세요!
+    // ★ [여기만 수정!] 아래 따옴표 안에 본인 구글 앱스 스크립트 웹앱 URL을 넣으세요!
+    // 예: 'https://script.google.com/macros/s/AKfycb.../exec'
     // =========================================================================
     const GAS_WEB_APP_URL = '여기에_구글_앱스_스크립트_웹앱_URL을_붙여넣으세요';
 
-    // 가격 상수
     const PRICING = {
       BASIC_BASE: 11000,
       SPECIAL_EXTRA: 30000,
@@ -1058,34 +1036,31 @@
       BULK_DISCOUNT: 1000
     };
 
-    // URL 미설정 시 미리보기용 초기 예시 데이터
     const FALLBACK_DEMO_MENU = [
+      { id: '1조_마가린_베이직_브이', group: '1조', model: '마가린', time: '13:00~13:20', grade: '베이직', pose: '브이', imageUrl: '', soldOut: false },
       { id: '1조_마가린_베이직_손하트', group: '1조', model: '마가린', time: '13:00~13:20', grade: '베이직', pose: '손하트', imageUrl: '', soldOut: false },
-      { id: '1조_마가린_베이직_볼하트', group: '1조', model: '마가린', time: '13:00~13:20', grade: '베이직', pose: '볼하트', imageUrl: '', soldOut: false },
-      { id: '1조_마가린_베이직_양팔벌려하트', group: '1조', model: '마가린', time: '13:00~13:20', grade: '베이직', pose: '양팔벌려하트', imageUrl: '', soldOut: false },
-      { id: '1조_마가린_스페셜_백허그', group: '1조', model: '마가린', time: '13:00~13:20', grade: '스페셜', pose: '백허그', imageUrl: '', soldOut: false },
-      { id: '1조_마가린_스페셜_멱살잡기', group: '1조', model: '마가린', time: '13:00~13:20', grade: '스페셜', pose: '멱살잡기', imageUrl: '', soldOut: false },
-      { id: '2조_소희_베이직_손하트', group: '2조', model: '소희', time: '14:00~14:20', grade: '베이직', pose: '손하트', imageUrl: '', soldOut: false },
-      { id: '2조_소희_베이직_볼하트', group: '2조', model: '소희', time: '14:00~14:20', grade: '베이직', pose: '볼하트', imageUrl: '', soldOut: false },
-      { id: '2조_소희_베이직_양팔벌려하트', group: '2조', model: '소희', time: '14:00~14:20', grade: '베이직', pose: '양팔벌려하트', imageUrl: '', soldOut: false },
-      { id: '2조_소희_스페셜_백허그', group: '2조', model: '소희', time: '14:00~14:20', grade: '스페셜', pose: '백허그', imageUrl: '', soldOut: false },
-      { id: '2조_소희_스페셜_공주님 안기', group: '2조', model: '소희', time: '14:00~14:20', grade: '스페셜', pose: '공주님 안기', imageUrl: '', soldOut: false },
-      { id: '3조_샘솔_베이직_손하트', group: '3조', model: '샘솔', time: '15:00~15:20', grade: '베이직', pose: '손하트', imageUrl: '', soldOut: false },
-      { id: '3조_샘솔_베이직_볼하트', group: '3조', model: '샘솔', time: '15:00~15:20', grade: '베이직', pose: '볼하트', imageUrl: '', soldOut: false },
-      { id: '3조_샘솔_베이직_양팔벌려하트', group: '3조', model: '샘솔', time: '15:00~15:20', grade: '베이직', pose: '양팔벌려하트', imageUrl: '', soldOut: false },
-      { id: '3조_샘솔_스페셜_백허그', group: '3조', model: '샘솔', time: '15:00~15:20', grade: '스페셜', pose: '백허그', imageUrl: '', soldOut: false },
-      { id: '3조_샘솔_스페셜_공주님 안기', group: '3조', model: '샘솔', time: '15:00~15:20', grade: '스페셜', pose: '공주님 안기', imageUrl: '', soldOut: false },
-      { id: '3조_샘솔_스페셜_멱살잡기', group: '3조', model: '샘솔', time: '15:00~15:20', grade: '스페셜', pose: '멱살잡기', imageUrl: '', soldOut: false }
+      { id: '1조_마가린_스페셜_손깍지', group: '1조', model: '마가린', time: '13:00~13:20', grade: '스페셜', pose: '손깍지', imageUrl: '', soldOut: false },
+      { id: '2조_소희_베이직_브이', group: '2조', model: '소희', time: '14:00~14:20', grade: '베이직', pose: '브이', imageUrl: '', soldOut: false },
+      { id: '3조_샘솔_베이직_브이', group: '3조', model: '샘솔', time: '15:00~15:20', grade: '베이직', pose: '브이', imageUrl: '', soldOut: false }
     ];
 
-    // 상태 관리
+    const PLACEHOLDER_HTML = `
+      <div class="placeholder-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="14" rx="2.5"></rect>
+          <circle cx="8.5" cy="10.5" r="1.5"></circle>
+          <path d="M21 16l-5-5L5 21"></path>
+        </svg>
+        <span>예시 이미지 준비중</span>
+      </div>
+    `;
+
     let menuData = [];
-    let modelList = []; // [{ key, group, model, time }]
+    let modelList = [];
     let activeModelKey = '';
-    let cart = {}; // { [itemId]: qty }
+    let cart = {};
     let isDemoMode = false;
 
-    // 유틸 함수
     const formatWon = (num) => Number(num).toLocaleString('ko-KR') + '원';
 
     function escapeHtml(str) {
@@ -1097,10 +1072,9 @@
         .replace(/'/g, '&#39;');
     }
 
-    // 구글 드라이브 파일 ID 추출 및 안정적인 이미지 URL 변환
     function extractDriveId(url) {
       if (!url) return '';
-      const trimmed = url.trim();
+      const trimmed = String(url).trim();
       const m1 = trimmed.match(/drive\.google\.com\/file\/d\/([^/?]+)/);
       if (m1 && m1[1]) return m1[1];
       const m2 = trimmed.match(/[?&]id=([^&]+)/);
@@ -1112,7 +1086,7 @@
       if (!url) return '';
       const id = extractDriveId(url);
       if (id) return `https://drive.google.com/thumbnail?id=${id}&sz=w800`;
-      return url.trim();
+      return String(url).trim();
     }
 
     window.handleImgError = function (img) {
@@ -1122,12 +1096,60 @@
         img.src = fallback;
         return;
       }
-      img.parentElement.innerHTML = PLACEHOLDER_HTML;
+      if (img.parentElement) {
+        img.parentElement.innerHTML = PLACEHOLDER_HTML;
+      }
     };
 
-    // 메뉴 불러오기
+    function getBasePrice(grade) {
+      return grade === '스페셜'
+        ? PRICING.BASIC_BASE + PRICING.SPECIAL_EXTRA
+        : PRICING.BASIC_BASE;
+    }
+
+    function calculateCart() {
+      const items = [];
+      let totalQty = 0;
+
+      for (const item of menuData) {
+        const qty = cart[item.id] || 0;
+        if (qty > 0) {
+          totalQty += qty;
+          items.push({ ...item, qty });
+        }
+      }
+
+      const isDiscounted = totalQty >= PRICING.BULK_THRESHOLD;
+      const discountPerUnit = isDiscounted ? PRICING.BULK_DISCOUNT : 0;
+
+      let originTotal = 0;
+      let finalTotal = 0;
+
+      const detailedItems = items.map((item) => {
+        const basePrice = getBasePrice(item.grade);
+        const appliedUnitPrice = basePrice - discountPerUnit;
+        originTotal += basePrice * item.qty;
+        finalTotal += appliedUnitPrice * item.qty;
+        return {
+          ...item,
+          basePrice,
+          appliedUnitPrice,
+          subtotal: appliedUnitPrice * item.qty
+        };
+      });
+
+      return {
+        items: detailedItems,
+        totalQty,
+        isDiscounted,
+        totalDiscount: originTotal - finalTotal,
+        originTotal,
+        finalTotal
+      };
+    }
+
     async function loadMenu() {
-      const isConfigured = GAS_WEB_APP_URL && GAS_WEB_APP_URL.startsWith('https://script.google.com/');
+      const isConfigured = GAS_WEB_APP_URL && GAS_WEB_APP_URL.trim().startsWith('https://script.google.com/');
 
       if (!isConfigured) {
         isDemoMode = true;
@@ -1137,7 +1159,7 @@
       }
 
       try {
-        const res = await fetch(GAS_WEB_APP_URL, { method: 'GET' });
+        const res = await fetch(GAS_WEB_APP_URL.trim(), { method: 'GET' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         if (data.status !== 'success') throw new Error(data.message || '메뉴 조회 실패');
@@ -1176,7 +1198,6 @@
       renderCartBar();
     }
 
-    // 모델 탭 렌더링
     function renderModelTabs() {
       const container = document.getElementById('modelTabs');
       container.innerHTML = modelList.map((m) => {
@@ -1204,19 +1225,6 @@
       });
     }
 
-    // 플레이스홀더 SVG
-    const PLACEHOLDER_HTML = `
-      <div class="placeholder-box">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="5" width="18" height="14" rx="2.5"></rect>
-          <circle cx="8.5" cy="10.5" r="1.5"></circle>
-          <path d="M21 16l-5-5L5 21"></path>
-        </svg>
-        <span>예시 이미지 준비중</span>
-      </div>
-    `;
-
-    // 포즈 카드 렌더링
     function renderMenuCards() {
       const container = document.getElementById('menuContainer');
       const items = menuData.filter((item) => `${item.group}_${item.model}` === activeModelKey);
@@ -1255,7 +1263,7 @@
 
               return `
                 <article class="pose-card ${qty > 0 ? 'in-cart' : ''} ${item.soldOut ? 'sold-out' : ''}">
-                  <div class="pose-thumb" ${imgUrl ? `onclick="openImagePreview('${escapeHtml(imgUrl)}', '${escapeHtml(item.model)} - ${escapeHtml(item.pose)}')"` : ''}>
+                  <div class="pose-thumb" ${imgUrl ? `data-preview-url="${escapeHtml(imgUrl)}" data-preview-caption="${escapeHtml(item.model + ' - ' + item.pose)}"` : ''}>
                     ${thumbContent}
                     ${item.soldOut ? '<div class="sold-out-overlay">품절 (SOLD OUT)</div>' : ''}
                   </div>
@@ -1270,12 +1278,12 @@
                     ${item.soldOut
                       ? `<button class="add-btn" disabled>품절</button>`
                       : qty === 0
-                        ? `<button class="add-btn" onclick="updateCart('${escapeHtml(item.id)}', 1)">+ 담기</button>`
+                        ? `<button class="add-btn" data-cart-id="${escapeHtml(item.id)}" data-delta="1">+ 담기</button>`
                         : `
                           <div class="stepper">
-                            <button onclick="updateCart('${escapeHtml(item.id)}', -1)" aria-label="수량 감소">−</button>
+                            <button data-cart-id="${escapeHtml(item.id)}" data-delta="-1" aria-label="수량 감소">−</button>
                             <span>${qty}</span>
-                            <button onclick="updateCart('${escapeHtml(item.id)}', 1)" aria-label="수량 증가">+</button>
+                            <button data-cart-id="${escapeHtml(item.id)}" data-delta="1" aria-label="수량 증가">+</button>
                           </div>
                         `
                     }
@@ -1290,8 +1298,7 @@
       container.innerHTML = html;
     }
 
-    // 수량 증감
-    window.updateCart = function (itemId, delta) {
+    function updateCart(itemId, delta) {
       const nextQty = (cart[itemId] || 0) + delta;
       if (nextQty <= 0) {
         delete cart[itemId];
@@ -1302,9 +1309,28 @@
       if (document.getElementById('cartModal').classList.contains('open')) {
         renderCartModalContent();
       }
-    };
+    }
 
-    // 하단 장바구니 바 업데이트
+    // 이벤트 위임으로 버튼 및 이미지 확대 안전 처리
+    document.getElementById('menuContainer').addEventListener('click', (e) => {
+      const cartBtn = e.target.closest('[data-cart-id]');
+      if (cartBtn) {
+        updateCart(cartBtn.dataset.cartId, Number(cartBtn.dataset.delta));
+        return;
+      }
+      const thumb = e.target.closest('[data-preview-url]');
+      if (thumb) {
+        openImagePreview(thumb.dataset.previewUrl, thumb.dataset.previewCaption);
+      }
+    });
+
+    document.getElementById('cartItemList').addEventListener('click', (e) => {
+      const cartBtn = e.target.closest('[data-cart-id]');
+      if (cartBtn) {
+        updateCart(cartBtn.dataset.cartId, Number(cartBtn.dataset.delta));
+      }
+    });
+
     function renderCartBar() {
       const calc = calculateCart();
       const statusEl = document.getElementById('discountStatus');
@@ -1334,7 +1360,6 @@
       }
     }
 
-    // 주문 확인 모달 열기
     document.getElementById('openCartBtn').addEventListener('click', () => {
       const nameInput = document.getElementById('customerName');
       const customerName = nameInput.value.trim();
@@ -1369,9 +1394,9 @@
             <div class="cart-item-sub">${formatWon(item.appliedUnitPrice)} × ${item.qty}장 = <strong>${formatWon(item.subtotal)}</strong></div>
           </div>
           <div class="mini-stepper">
-            <button onclick="updateCart('${escapeHtml(item.id)}', -1)">−</button>
+            <button data-cart-id="${escapeHtml(item.id)}" data-delta="-1">−</button>
             <span>${item.qty}</span>
-            <button onclick="updateCart('${escapeHtml(item.id)}', 1)">+</button>
+            <button data-cart-id="${escapeHtml(item.id)}" data-delta="1">+</button>
           </div>
         </div>
       `).join('');
@@ -1393,7 +1418,6 @@
       document.getElementById('cartModal').classList.remove('open');
     });
 
-    // 최종 주문 제출 (POST)
     document.getElementById('submitOrderBtn').addEventListener('click', async () => {
       const btn = document.getElementById('submitOrderBtn');
       const customerName = document.getElementById('customerName').value.trim();
@@ -1420,12 +1444,10 @@
         let receipt;
 
         if (isDemoMode) {
-          // 데모 모드 시 가상 영수증 생성
           await new Promise((r) => setTimeout(r, 600));
-          const now = new Date();
           receipt = {
             orderNumber: 'DEMO-001',
-            orderTime: now.toLocaleString('ko-KR'),
+            orderTime: new Date().toLocaleString('ko-KR'),
             customerName,
             items: calc.items,
             totalQty: calc.totalQty,
@@ -1434,8 +1456,7 @@
             totalAmount: calc.finalTotal
           };
         } else {
-          // 중요: Google Apps Script CORS 우회를 위해 Content-Type을 text/plain으로 전송
-          const res = await fetch(GAS_WEB_APP_URL, {
+          const res = await fetch(GAS_WEB_APP_URL.trim(), {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(payload)
@@ -1458,7 +1479,6 @@
       }
     });
 
-    // 영수증 화면 표시
     function showReceipt(receipt) {
       document.getElementById('rcpOrderNo').textContent = receipt.orderNumber;
       document.getElementById('rcpTime').textContent = receipt.orderTime;
@@ -1487,7 +1507,6 @@
       document.getElementById('receiptModal').classList.add('open');
     }
 
-    // 새 주문 작성하기
     document.getElementById('newOrderBtn').addEventListener('click', () => {
       if (!confirm('영수증 화면을 닫고 새 주문을 작성하시겠습니까?\n(결제 전이라면 먼저 화면을 캡처해 주세요!)')) {
         return;
@@ -1497,17 +1516,16 @@
       renderAll();
     });
 
-    // 이미지 확대 모달
-    window.openImagePreview = function (url, caption) {
+    function openImagePreview(url, caption) {
       document.getElementById('imgPreviewEl').src = url;
       document.getElementById('imgPreviewCaption').textContent = caption;
       document.getElementById('imgModal').classList.add('open');
-    };
+    }
+
     document.getElementById('imgModal').addEventListener('click', () => {
       document.getElementById('imgModal').classList.remove('open');
     });
 
-    // 다크/라이트 테마 토글
     const themeToggle = document.getElementById('themeToggle');
     themeToggle.addEventListener('click', () => {
       const root = document.documentElement;
@@ -1516,7 +1534,6 @@
       themeToggle.textContent = nextTheme === 'dark' ? '☀️' : '🌙';
     });
 
-    // 초기 실행
     loadMenu();
   </script>
 </body>
